@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Nawa — Social ad</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+/* arabic */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/plex-ar-1.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/plex-ar-2.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/plex-ar-3.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/plex-ar-4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* arabic */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/plex-ar-5.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/plex-ar-6.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/plex-ar-7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/plex-ar-8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{--ink:#0B1220;--ink2:#151D2E;--indigo:#5B4BFF;--lime:#C6F432;--paper:#F6F5F2;--muted:#5A6170;--line:#E3E1DB;--font:'Plex Ar',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#root{position:relative;width:100%;height:100%;overflow:hidden;font-family:var(--font);color:#fff;background:var(--ink)}
+.scene{position:absolute;inset:0;padding:380px 90px 840px}
+.brand{position:absolute;top:290px;right:90px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:40px}
+.brand svg{width:60px;height:60px}
+.hl{color:var(--lime)}
+#s2 .brand svg rect,#s4 .big svg rect{fill:var(--ink)}
+.mark{background:var(--lime);color:var(--ink);padding:0 18px;border-radius:18px}
+/* S1 */
+#s1{display:flex;flex-direction:column;justify-content:center}
+#s1 h1{font-size:118px;line-height:1.2;font-weight:700}
+#s1 .l{display:block}
+/* S2 */
+#s2{background:var(--indigo)}
+.phone{position:absolute;width:540px;height:740px;left:270px;top:380px;border-radius:64px;background:#fff;border:14px solid #10172A;box-shadow:0 50px 100px rgba(0,0,0,.45);overflow:hidden;color:var(--ink);padding:34px 28px}
+.search{display:flex;align-items:center;gap:16px;border:3px solid var(--line);border-radius:99px;padding:22px 28px;font-size:34px;font-weight:500}
+.res{margin-top:20px;border-radius:22px;padding:18px 22px;border:3px solid var(--line)}
+.res b{display:block;font-size:32px}
+.res i{display:block;font-style:normal;color:var(--muted);font-size:28px;margin-top:8px}
+.res .bar{height:16px;border-radius:8px;background:var(--line);margin-top:14px}
+#r1{border-color:#E5484D;background:#FFF1F1}
+#r1 b{color:#C62828}
+.tag{position:absolute;left:90px;top:290px;background:#E5484D;color:#fff;font-size:40px;font-weight:700;padding:16px 30px;border-radius:99px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.you{background:#F3F4F6}.you b{color:#4B5563}.you i{color:#4B5563}
+/* S3 */
+#s3{background:var(--ink)}
+.browser{position:absolute;right:90px;top:470px;width:830px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.bar2{height:50px;background:#EEECE7;display:flex;gap:10px;align-items:center;padding:0 20px;direction:ltr}
+.bar2 i{width:14px;height:14px;border-radius:50%;background:#D5D2CA}
+.browser .vp{height:360px;overflow:hidden}
+.browser img{display:block;width:100%}
+.mphone{position:absolute;left:90px;top:620px;width:220px;height:430px;border-radius:44px;border:12px solid #222B3D;overflow:hidden;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.mphone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.chip{position:absolute;background:#fff;color:var(--ink);border-radius:24px;padding:14px 24px;font-size:32px;font-weight:700;display:flex;align-items:center;gap:16px;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.dot{width:52px;height:52px;border-radius:16px;background:var(--lime);display:grid;place-items:center;font-size:30px;flex:none}
+.proof{position:absolute;right:90px;top:385px;font-size:30px !important;background:var(--lime);color:var(--ink);font-size:34px;font-weight:700;padding:14px 28px;border-radius:99px}
+/* S4 */
+#s4{background:var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:290px 90px 840px;text-align:center}
+#s4 .big svg{width:140px;height:140px}
+#s4 h2{font-size:74px;line-height:1.2;font-weight:700}
+#s4 h2 .w{display:block}
+.cta{background:var(--lime);color:var(--ink);font-size:50px;font-weight:700;padding:24px 60px;border-radius:99px}
+.handle{font-size:34px;opacity:.85;direction:ltr}
+/* captions */
+.cap{position:absolute;left:80px;right:80px;top:1090px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center}
+.cap span{display:inline-block;background:rgba(11,18,32,.82);color:#fff;font-size:42px;font-weight:700;line-height:1.3;padding:14px 30px;border-radius:22px;max-width:920px}
+
+/* shared additions for service videos */
+.wa{background:#15803D;color:#fff;font-size:48px;font-weight:700;padding:24px 56px;border-radius:99px;display:flex;align-items:center;gap:18px}
+.wa svg{width:52px;height:52px}
+.stack{position:absolute;left:90px;right:90px;top:400px;height:660px}
+.ph{position:absolute;width:280px;height:500px;border-radius:40px;border:10px solid #222B3D;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.note{position:absolute;left:50%;top:560px;width:760px;margin-left:-380px;background:#fff;color:var(--ink);border-radius:30px;padding:30px 34px;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;gap:22px;align-items:center}
+.note .ic{width:90px;height:90px;border-radius:24px;background:var(--indigo);display:grid;place-items:center;flex:none}
+.note b{display:block;font-size:36px}.note i{font-style:normal;font-size:30px;color:var(--muted)}
+.okbtn{margin-inline-start:auto;background:var(--lime);color:var(--ink);font-weight:700;font-size:34px;padding:14px 28px;border-radius:99px}
+.bcard{position:absolute;width:420px;height:265px;border-radius:26px;padding:30px;color:#fff;box-shadow:0 30px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;font-family:var(--font);direction:ltr}
+.bcard .chipx{width:64px;height:48px;border-radius:10px;background:linear-gradient(135deg,#f3e3a1,#c9a640)}
+.bcard .num{font-size:30px;letter-spacing:4px;font-weight:700}
+.bcard .nm{display:flex;justify-content:space-between;align-items:flex-end;font-size:30px;font-weight:700}
+.gold{background:linear-gradient(135deg,#F2C94C,#B8860B);color:#2b1d00}.cib{background:linear-gradient(135deg,#1F6F54,#0B3B2C)}
+.vs2{position:absolute;left:90px;right:90px;top:400px;height:640px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vs2>div{border-radius:30px;padding:34px;display:flex;flex-direction:column;gap:18px;font-size:34px;font-weight:500}
+.vs2 h3{font-size:42px}
+.sw{display:flex;gap:16px;margin-top:16px}.sw span{flex:1;height:120px;border-radius:20px;display:flex;align-items:flex-end;padding:12px;font-size:20px;font-weight:700;direction:ltr}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/vo.mp3" data-start="0" data-duration="14.8" data-track-index="10"></audio>
+  <audio id="music" src="assets/music.mp3" data-start="0" data-duration="17" data-track-index="11" data-volume="1" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": 0.6, "v": 0.13}, {"t": 14.8, "v": 0.13}, {"t": 15.3, "v": 0.28}, {"t": 16.2, "v": 0.28}, {"t": 17, "v": 0}]}]}'></audio>
+  <section id="s1" class="scene clip" data-start="0" data-duration="3.15" data-track-index="1" style="display:flex;flex-direction:column;justify-content:center"><div class="brand"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#5B4BFF"/><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg>نواة</div>
+<h1 style="font-size:118px;line-height:1.2;font-weight:700"><span style="display:block" id="s1a">واش ننشرو</span><span style="display:block" id="s1b"><span class="mark">اليوم؟</span></span><span style="display:block;font-size:54px;font-weight:500;margin-top:30px;opacity:.85" id="s1c">نفس السؤال كل صباح…</span></h1></section><section id="s2" class="scene clip" data-start="3.15" data-duration="6.65" data-track-index="1" style="background:var(--indigo)"><div class="brand"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#5B4BFF"/><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg>نواة</div>
+<div class="ph" id="p1" style="left:90px;top:440px;transform:rotate(-5deg)"><img src="assets/process-2.jpg" alt=""></div>
+<div class="ph" id="p2" style="left:400px;top:400px;z-index:2"><img src="assets/mizan-1.jpg" alt=""></div>
+<div class="ph" id="p3" style="left:710px;top:440px;transform:rotate(5deg)"><img src="assets/services-1.jpg" alt=""></div>
+<div class="proof" id="s2proof" style="right:90px;top:385px;z-index:3">✓ منشورات حقيقية من حساب نواة</div></section><section id="s3" class="scene clip" data-start="9.8" data-duration="2.2" data-track-index="1"><div class="brand"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#5B4BFF"/><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg>نواة</div>
+<div class="note" id="s3note"><div class="ic"><svg viewBox="0 0 512 512" style="width:64px;height:64px"><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg></div><div><b>منشور جديد جاهز</b><i>الخميس 18:00 · إنستغرام</i></div><div class="okbtn" id="s3ok">موافق ✓</div></div></section><section id="send" class="scene clip" data-start="12.0" data-duration="5.0" data-track-index="1" style="background:var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:290px 90px 840px;text-align:center">
+<div class="big" id="sendlogo"><svg style="width:140px;height:140px" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#0B1220"/><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg></div>
+<h2 id="sendh" style="font-size:74px;line-height:1.2;font-weight:700"><span style="display:block">الاستشارة الأولى</span><span style="display:block"><span class="mark">مجانية</span></span></h2>
+<div class="wa" id="sendcta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>راسلنا على واتساب</div>
+<div class="handle" id="sendhandle">@nawa.studio.ai</div></section>
+  <div class="clip cap" id="cap0" data-start="3.15" data-duration="2.85" data-track-index="9"><span>في نواة، نخطّطولك محتوى الشهر كامل</span></div><div class="clip cap" id="cap1" data-start="6.0" data-duration="3.8" data-track-index="9"><span>نصمّموه بهوية مشروعك، وينتشر وحدو في وقتو</span></div><div class="clip cap" id="cap2" data-start="9.8" data-duration="2.15" data-track-index="9"><span>وانت توافق من التيليفون برك</span></div><div class="clip cap" id="cap3" data-start="12.0" data-duration="1.5" data-track-index="9"><span>الاستشارة الأولى بلاش</span></div><div class="clip cap" id="cap4" data-start="13.5" data-duration="1.5" data-track-index="9"><span>راسلنا على واتساب</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s1a",{opacity:0,y:60},{opacity:1,y:0,duration:.35,ease:"power3.out"},0.05)
+  .fromTo("#s1b",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},0.6)
+  .fromTo("#s1c",{opacity:0},{opacity:1,duration:.4},1.4);
+tl.fromTo("#p2",{opacity:0,y:120},{opacity:1,y:0,duration:.5,ease:"power3.out"},3.15)
+  .fromTo("#p1",{opacity:0,x:-80},{opacity:1,x:0,duration:.5,ease:"power3.out"},3.5)
+  .fromTo("#p3",{opacity:0,x:80},{opacity:1,x:0,duration:.5,ease:"power3.out"},3.8)
+  .fromTo("#s2proof",{opacity:0,y:-30},{opacity:1,y:0,duration:.35},4.4)
+  .fromTo("#p2",{rotationX:45,z:-300,transformPerspective:1400},{rotationX:0,z:0,duration:.7,ease:"power3.out"},3.15)
+  .fromTo("#p1",{rotationY:75,transformPerspective:1400},{rotationY:30,duration:.7,ease:"power3.out"},3.5)
+  .fromTo("#p3",{rotationY:-75,transformPerspective:1400},{rotationY:-30,duration:.7,ease:"power3.out"},3.8)
+  .to("#p2",{rotationY:-12,duration:3.7,ease:"sine.inOut"},6.0)
+  .to("#p1",{rotationY:14,duration:3.7,ease:"sine.inOut"},6.0)
+  .to("#p3",{rotationY:-14,duration:3.7,ease:"sine.inOut"},6.0)
+  .to("#p2",{scale:1.2,duration:.9,ease:"power2.inOut"},5.0)
+  .to("#p2",{scale:1,duration:.9,ease:"power2.inOut"},7.2)
+  .to("#p1,#p3",{scale:.92,duration:.9,ease:"power2.inOut"},5.0)
+  .to("#p1,#p3",{scale:1,duration:.9,ease:"power2.inOut"},7.2)
+  .to("#p2",{y:-40,duration:3.7,ease:"sine.inOut"},6.0)
+  .to("#p1",{y:30,duration:3.7,ease:"sine.inOut"},6.0)
+  .to("#p3",{y:30,duration:3.7,ease:"sine.inOut"},6.0);
+tl.fromTo("#s3note",{opacity:0,y:80,rotationX:-70,transformPerspective:1400},{opacity:1,y:0,rotationX:0,duration:.5,ease:"back.out(1.6)"},9.8)
+  .fromTo("#s3ok",{scale:1},{scale:1.12,duration:.25,yoyo:true,repeat:1},10.8);
+tl.fromTo("#sendlogo",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},12.0)
+  .fromTo("#sendh",{opacity:0,y:50},{opacity:1,y:0,duration:.4},12.25)
+  .fromTo("#sendcta",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},13.4)
+  .to("#sendcta",{scale:1.06,duration:.4,yoyo:true,repeat:5,ease:"sine.inOut"},13.9)
+  .fromTo("#sendhandle",{opacity:0},{opacity:1,duration:.4},13.7);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

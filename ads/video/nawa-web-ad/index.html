@@ -177,11 +177,22 @@ tl.fromTo("#s1a",{opacity:0,y:60},{opacity:1,y:0,duration:.35,ease:"power3.out"}
 // S2 search
 tl.fromTo("#s2phone",{opacity:0,y:120},{opacity:1,y:0,duration:.5,ease:"power3.out"},2.1)
   .fromTo("#r1",{opacity:0,x:-40},{opacity:1,x:0,duration:.35},2.9)
+  .fromTo("#s2phone",{rotationX:40,rotationY:25,transformPerspective:1400},{rotationX:6,rotationY:-10,duration:.7,ease:"power3.out"},2.1)
+  .to("#s2phone",{rotationY:8,duration:2.2,ease:"sine.inOut"},2.8)
   .fromTo("#s2tag",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},3.6);
 // S3 site
 tl.fromTo("#s3browser",{opacity:0,y:100},{opacity:1,y:0,duration:.5,ease:"power3.out"},5.1)
   .fromTo("#s3img",{y:0},{y:-110,duration:4.2,ease:"none"},5.5)
   .fromTo("#s3phone",{opacity:0,x:-80},{opacity:1,x:0,duration:.5,ease:"power3.out"},5.6)
+  .fromTo("#s3browser",{rotationX:40,rotationY:-30,transformPerspective:1400},{rotationX:10,rotationY:-14,duration:.9,ease:"power3.out"},5.1)
+  .to("#s3browser",{rotationY:6,rotationX:5,duration:3.95,ease:"sine.inOut"},6.0)
+  .fromTo("#s3phone",{rotationY:70,z:-250,transformPerspective:1400},{rotationY:20,z:0,duration:.8,ease:"power3.out"},5.6)
+  .to("#s3phone",{rotationY:-8,duration:3.6,ease:"sine.inOut"},6.4)
+  .to("#s3browser",{scale:1.16,duration:.9,ease:"power2.inOut"},6.3)
+  .to("#s3browser",{scale:1,duration:.9,ease:"power2.inOut"},8.2)
+  .to("#s3phone",{scale:1.15,duration:.8,ease:"power2.inOut"},7.2)
+  .to("#s3phone",{scale:1,duration:.8,ease:"power2.inOut"},8.9)
+  .to("#s2phone",{scale:1.1,duration:.9,ease:"power2.inOut"},3.4)
   .fromTo("#s3proof",{opacity:0,y:-30},{opacity:1,y:0,duration:.35},6.0)
   .fromTo("#s3c1",{opacity:0,x:60},{opacity:1,x:0,duration:.35},8.0)
   .fromTo("#s3c2",{opacity:0,x:60},{opacity:1,x:0,duration:.35},8.5);

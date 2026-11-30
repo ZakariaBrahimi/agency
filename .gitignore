@@ -9,3 +9,7 @@ site/assets/fonts/
 videos/*/.hyperframes/
 videos/*/renders/
 videos/*/node_modules/
+ads/video/*/.hyperframes/
+ads/video/.*hf-transaction*/
+ads/video/work-*/
+ads/video/tools/__pycache__/
