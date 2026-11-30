@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Nawa — Website ad</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+/* arabic */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/plex-ar-1.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/plex-ar-2.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/plex-ar-3.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/plex-ar-4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* arabic */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/plex-ar-5.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/plex-ar-6.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/plex-ar-7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plex Ar';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/plex-ar-8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{--ink:#0B1220;--ink2:#151D2E;--indigo:#5B4BFF;--lime:#C6F432;--paper:#F6F5F2;--muted:#5A6170;--line:#E3E1DB;--font:'Plex Ar',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#root{position:relative;width:100%;height:100%;overflow:hidden;font-family:var(--font);color:#fff;background:var(--ink)}
+.scene{position:absolute;inset:0;padding:380px 90px 840px}
+.brand{position:absolute;top:290px;right:90px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:40px}
+.brand svg{width:60px;height:60px}
+.hl{color:var(--lime)}
+#s2 .brand svg rect,#s4 .big svg rect{fill:var(--ink)}
+.mark{background:var(--lime);color:var(--ink);padding:0 18px;border-radius:18px}
+/* S1 */
+#s1{display:flex;flex-direction:column;justify-content:center}
+#s1 h1{font-size:118px;line-height:1.2;font-weight:700}
+#s1 .l{display:block}
+/* S2 */
+#s2{background:var(--indigo)}
+.phone{position:absolute;width:540px;height:740px;left:270px;top:380px;border-radius:64px;background:#fff;border:14px solid #10172A;box-shadow:0 50px 100px rgba(0,0,0,.45);overflow:hidden;color:var(--ink);padding:34px 28px}
+.search{display:flex;align-items:center;gap:16px;border:3px solid var(--line);border-radius:99px;padding:22px 28px;font-size:34px;font-weight:500}
+.res{margin-top:20px;border-radius:22px;padding:18px 22px;border:3px solid var(--line)}
+.res b{display:block;font-size:32px}
+.res i{display:block;font-style:normal;color:var(--muted);font-size:28px;margin-top:8px}
+.res .bar{height:16px;border-radius:8px;background:var(--line);margin-top:14px}
+#r1{border-color:#E5484D;background:#FFF1F1}
+#r1 b{color:#C62828}
+.tag{position:absolute;left:90px;top:290px;background:#E5484D;color:#fff;font-size:40px;font-weight:700;padding:16px 30px;border-radius:99px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.you{background:#F3F4F6}.you b{color:#4B5563}.you i{color:#4B5563}
+/* S3 */
+#s3{background:var(--ink)}
+.browser{position:absolute;right:90px;top:470px;width:830px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.bar2{height:50px;background:#EEECE7;display:flex;gap:10px;align-items:center;padding:0 20px;direction:ltr}
+.bar2 i{width:14px;height:14px;border-radius:50%;background:#D5D2CA}
+.browser .vp{height:360px;overflow:hidden}
+.browser img{display:block;width:100%}
+.mphone{position:absolute;left:90px;top:620px;width:220px;height:430px;border-radius:44px;border:12px solid #222B3D;overflow:hidden;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.mphone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.chip{position:absolute;background:#fff;color:var(--ink);border-radius:24px;padding:14px 24px;font-size:32px;font-weight:700;display:flex;align-items:center;gap:16px;box-shadow:0 24px 48px rgba(0,0,0,.35)}
+.dot{width:52px;height:52px;border-radius:16px;background:var(--lime);display:grid;place-items:center;font-size:30px;flex:none}
+.proof{position:absolute;right:90px;top:385px;font-size:30px !important;background:var(--lime);color:var(--ink);font-size:34px;font-weight:700;padding:14px 28px;border-radius:99px}
+/* S4 */
+#s4{background:var(--indigo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:290px 90px 840px;text-align:center}
+#s4 .big svg{width:140px;height:140px}
+#s4 h2{font-size:74px;line-height:1.2;font-weight:700}
+#s4 h2 .w{display:block}
+.cta{background:var(--lime);color:var(--ink);font-size:50px;font-weight:700;padding:24px 60px;border-radius:99px}
+.handle{font-size:34px;opacity:.85;direction:ltr}
+/* captions */
+.cap{position:absolute;left:80px;right:80px;top:1090px;height:150px;display:flex;align-items:center;justify-content:center;text-align:center}
+.cap span{display:inline-block;background:rgba(11,18,32,.82);color:#fff;font-size:42px;font-weight:700;line-height:1.3;padding:14px 30px;border-radius:22px;max-width:920px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1080" data-height="1920">
+  <audio id="vo" src="assets/vo.mp3" data-start="0" data-duration="14.8" data-track-index="10"></audio>
+
+  <section id="s1" class="scene clip" data-start="0" data-duration="2.1" data-track-index="1">
+    <div class="brand"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#5B4BFF"/><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg>نواة</div>
+    <h1><span class="l" id="s1a">عندك بيزنس…</span><span class="l" id="s1b">و<span class="hl">ما عندكش</span></span><span class="l" id="s1c"><span class="mark">موقع؟</span></span></h1>
+  </section>
+
+  <section id="s2" class="scene clip" data-start="2.1" data-duration="3" data-track-index="1">
+    <div class="brand"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#5B4BFF"/><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg>نواة</div>
+    <div class="phone" id="s2phone">
+      <div class="search"><span style="font-size:40px">⌕</span>أحسن محل قريب مني</div>
+      <div class="res" id="r1"><b>منافسك</b><i>4.8 ★ · مفتوح الآن · موقع إلكتروني</i><div class="bar"></div></div>
+      <div class="res"><b>محل آخر</b><i>موقع إلكتروني</i><div class="bar"></div></div>
+      <div class="res you" id="r3"><b>مشروعك</b><i>لا يوجد موقع</i><div class="bar" style="width:60%"></div></div>
+    </div>
+    <div class="tag" id="s2tag">الزبون راح لمنافسك</div>
+  </section>
+
+  <section id="s3" class="scene clip" data-start="5.1" data-duration="4.95" data-track-index="1">
+    <div class="brand"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#5B4BFF"/><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg>نواة</div>
+    <div class="proof" id="s3proof">✓ من إنجازاتنا: موقع نواة</div>
+    <div class="browser" id="s3browser"><div class="bar2"><i></i><i></i><i></i></div><div class="vp" data-layout-allow-overflow><img id="s3img" src="assets/site-desktop.png" alt=""></div></div>
+    <div class="mphone" id="s3phone"><img src="assets/site-mobile.png" alt=""></div>
+    <div class="chip" id="s3c1" style="right:90px;top:895px"><span class="dot">⚡</span>سريع على الهاتف</div>
+    <div class="chip" id="s3c2" style="right:90px;top:995px"><span class="dot">ع</span><span style="direction:ltr">عربي · Français · English</span></div>
+  </section>
+
+  <section id="s4" class="scene clip" data-start="10.05" data-duration="6.95" data-track-index="1">
+    <div class="big" id="s4logo"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#5B4BFF"/><path d="M146 236 A110 110 0 0 0 366 236" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/><circle cx="256" cy="148" r="40" fill="#C6F432"/></svg></div>
+    <h2 id="s4h"><span class="w">الاستشارة الأولى</span><span class="w"><span class="mark">مجانية</span></span></h2>
+    <div class="cta" id="s4cta">معرفة المزيد ←</div>
+    <div class="handle" id="s4handle">@nawa.studio.ai</div>
+  </section>
+
+  <div class="clip cap" id="cap0" data-start="2.1" data-duration="2.95" data-track-index="9"><span>زبونك يقلّب عليك في Google… ويلقى منافسك</span></div><div class="clip cap" id="cap2" data-start="5.1" data-duration="2.05" data-track-index="9"><span>في نواة، نصمّمولك موقع</span></div><div class="clip cap" id="cap3" data-start="7.15" data-duration="2.85" data-track-index="9"><span>احترافي، سريع على التيليفون، وبثلاث لغات</span></div><div class="clip cap" id="cap4" data-start="10.05" data-duration="2.0" data-track-index="9"><span>الاستشارة الأولى بلاش</span></div><div class="clip cap" id="cap5" data-start="12.05" data-duration="3.15" data-track-index="9"><span>اضغط، خلّي رقمك… ونعيطولك</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+// S1 hook
+tl.fromTo("#s1a",{opacity:0,y:60},{opacity:1,y:0,duration:.35,ease:"power3.out"},0.05)
+  .fromTo("#s1b",{opacity:0,y:60},{opacity:1,y:0,duration:.35,ease:"power3.out"},0.95)
+  .fromTo("#s1c",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},1.55);
+// S2 search
+tl.fromTo("#s2phone",{opacity:0,y:120},{opacity:1,y:0,duration:.5,ease:"power3.out"},2.1)
+  .fromTo("#r1",{opacity:0,x:-40},{opacity:1,x:0,duration:.35},2.9)
+  .fromTo("#s2tag",{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},3.6);
+// S3 site
+tl.fromTo("#s3browser",{opacity:0,y:100},{opacity:1,y:0,duration:.5,ease:"power3.out"},5.1)
+  .fromTo("#s3img",{y:0},{y:-110,duration:4.2,ease:"none"},5.5)
+  .fromTo("#s3phone",{opacity:0,x:-80},{opacity:1,x:0,duration:.5,ease:"power3.out"},5.6)
+  .fromTo("#s3proof",{opacity:0,y:-30},{opacity:1,y:0,duration:.35},6.0)
+  .fromTo("#s3c1",{opacity:0,x:60},{opacity:1,x:0,duration:.35},8.0)
+  .fromTo("#s3c2",{opacity:0,x:60},{opacity:1,x:0,duration:.35},8.5);
+// S4 end card
+tl.fromTo("#s4logo",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},10.05)
+  .fromTo("#s4h",{opacity:0,y:50},{opacity:1,y:0,duration:.4},10.3)
+  .fromTo("#s4cta",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},12.1)
+  .to("#s4cta",{scale:1.06,duration:.4,yoyo:true,repeat:5,ease:"sine.inOut"},12.6)
+  .fromTo("#s4handle",{opacity:0},{opacity:1,duration:.4},12.4);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
