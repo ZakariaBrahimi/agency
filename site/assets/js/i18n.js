@@ -3,7 +3,7 @@ window.NAWA_T = {
   ar: {
     'meta.title': 'نواة | من الفكرة إلى النمو',
     brand: 'نواة', mizan: 'ميزان', 'step.of': 'من 6',
-    'nav.journey': 'كيف نعمل', 'nav.team': 'فريق المنتج', 'nav.models': 'طرق العمل', 'nav.madar': 'مدار', 'nav.contact': 'تواصل',
+    'nav.journey': 'كيف نعمل', 'nav.team': 'فريق المنتج', 'nav.models': 'طرق العمل', 'nav.work': 'أعمالنا', 'work.kicker': 'من أعمالنا', 'work.title': 'متجر حقيقي، من الفكرة إلى الإطلاق.', 'work.tag': 'متجر إلكتروني', 'work.d': 'متجر إلكتروني للأجهزة الكهرومنزلية، مع لوحة إدارة خاصة به.', 'work.1': 'طلب سريع والدفع عند الاستلام، أو بالتقسيط', 'work.2': 'التوصيل إلى 58 ولاية', 'work.3': 'لوحة إدارة بالعربية والفرنسية للمنتجات والطلبات', 'work.cta': 'زر المتجر', 'nav.madar': 'مدار', 'nav.contact': 'تواصل',
     'fm.lead': 'ما نتعلّمه أثناء البناء، نشاركه معك.', 'fm.more': 'زر مدار', 'fm.min': 'د قراءة', 'fm.tip': 'نصيحة', 'fm.listen': 'استمع', 'fm.from': 'من نواة', 'nav.cta': 'ابدأ مشروعك',
     'hero.eyebrow': 'من الفكرة إلى النمو',
     'hero.title': 'نطلق <span class="lime">المنتجات الرقمية.</span><br>ونروي <span class="lime">القصص.</span>',
@@ -61,7 +61,7 @@ window.NAWA_T = {
   en: {
     'meta.title': 'Nawa | From idea to growth',
     brand: 'Nawa', mizan: 'Mizan', 'step.of': 'of 6',
-    'nav.journey': 'How we work', 'nav.team': 'Product team', 'nav.models': 'Ways to work', 'nav.madar': 'Madar', 'nav.contact': 'Contact',
+    'nav.journey': 'How we work', 'nav.team': 'Product team', 'nav.models': 'Ways to work', 'nav.work': 'Our work', 'work.kicker': 'Our work', 'work.title': 'A real store, from idea to launch.', 'work.tag': 'Online store', 'work.d': 'An online store for home appliances, with its own admin dashboard.', 'work.1': 'Quick ordering with cash on delivery, or in installments', 'work.2': 'Delivery to all 58 wilayas', 'work.3': 'An admin dashboard in Arabic and French for products and orders', 'work.cta': 'Visit the store', 'nav.madar': 'Madar', 'nav.contact': 'Contact',
     'fm.lead': 'What we learn while building, shared with you (in Arabic).', 'fm.more': 'Visit Madar', 'fm.min': 'min read', 'fm.tip': 'Tip', 'fm.listen': 'Listen', 'fm.from': 'by Nawa', 'nav.cta': 'Start a project',
     'hero.eyebrow': 'From idea to growth',
     'hero.title': 'We launch <span class="lime">digital products.</span><br>We tell <span class="lime">stories.</span>',
@@ -119,7 +119,7 @@ window.NAWA_T = {
   fr: {
     'meta.title': 'Nawa | De l’idée à la croissance',
     brand: 'Nawa', mizan: 'Mizan', 'step.of': 'sur 6',
-    'nav.journey': 'Notre méthode', 'nav.team': 'Équipe produit', 'nav.models': 'Collaborer', 'nav.madar': 'Madar', 'nav.contact': 'Contact',
+    'nav.journey': 'Notre méthode', 'nav.team': 'Équipe produit', 'nav.models': 'Collaborer', 'nav.work': 'Réalisations', 'work.kicker': 'Nos réalisations', 'work.title': 'Une vraie boutique, de l’idée au lancement.', 'work.tag': 'Boutique en ligne', 'work.d': 'Une boutique en ligne d’électroménager, avec son propre tableau de bord.', 'work.1': 'Commande rapide avec paiement à la livraison, ou par facilité', 'work.2': 'Livraison dans les 58 wilayas', 'work.3': 'Un tableau de bord en arabe et en français pour les produits et les commandes', 'work.cta': 'Visiter la boutique', 'nav.madar': 'Madar', 'nav.contact': 'Contact',
     'fm.lead': 'Ce que nous apprenons en construisant, partagé avec vous (en arabe).', 'fm.more': 'Visiter Madar', 'fm.min': 'min de lecture', 'fm.tip': 'Astuce', 'fm.listen': 'Écouter', 'fm.from': 'par Nawa', 'nav.cta': 'Lancer un projet',
     'hero.eyebrow': 'De l’idée à la croissance',
     'hero.title': 'Nous lançons des <span class="lime">produits numériques.</span><br>Nous racontons des <span class="lime">histoires.</span>',

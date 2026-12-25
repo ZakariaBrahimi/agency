@@ -105,7 +105,7 @@
   if (!calm && 'IntersectionObserver' in window) {
     // Mark what reveals on scroll: section headings, cards and visuals, with a small stagger.
     const groups = ['.jstrip li', '.roles .role', '.models article', '.getbox > div'];
-    document.querySelectorAll('.band .kicker, .band h2, .band .lead, .split > *, .subhead, ul.dots, .path, .assure, .cta-box, ' + groups.join(','))
+    document.querySelectorAll('.band .kicker, .band h2, .band .lead, .split > *, .subhead, ul.dots, .work, .path, .assure, .cta-box, ' + groups.join(','))
       .forEach((el) => { if (!el.parentElement.closest('[data-reveal]')) el.setAttribute('data-reveal', ''); });
     groups.forEach((sel) => document.querySelectorAll(sel).forEach((el, i) => el.style.setProperty('--d', (i * 0.08) + 's')));
     document.querySelectorAll('.path li').forEach((el, i) => el.style.setProperty('--d', (0.2 + i * 0.15) + 's'));
