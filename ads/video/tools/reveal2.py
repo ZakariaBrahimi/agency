@@ -5,8 +5,10 @@ Then fast cuts through the four services (website, payment, social, brand) with 
 locked in the centre, a breath on «كلشي من نواة واحدة», a faster recap wave, and the lockup
 with the WhatsApp ending.
 
+Between the service chapters it shows real work: NOVA Électroménager, Mizan, the launch posts and Nabd.
+
 Usage: python3 tools/reveal2.py tools/head.html nawa-core
-Then:  python3 tools/reveal-sound.py nawa-core/assets/sfx.wav nawa-core/cues.json
+Then:  python3 tools/reel-music.py nawa-core/assets/music.wav nawa-core/cues.json
 """
 import json
 import sys
@@ -14,8 +16,9 @@ import sys
 head_src, outdir = sys.argv[1], sys.argv[2]
 fonts = open(head_src, encoding='utf-8').read().split(':root{')[0].split('<style>', 1)[1]
 
-DUR = 20.0
-FINAL = 14.4
+DUR = 24.0
+FINAL = 18.0
+BPM = 120  # every cut sits on the 8th-note grid of the music (0.25s)
 ARC_D = 'M146 236 A110 110 0 0 0 366 236'
 
 
@@ -158,28 +161,65 @@ def sc_sonar(u):
     return (rings, '#000', '#fff', '#C6F432')
 
 
+# ---------------------------------------------------------------- our work (no centre mark: the work is the hero)
+def _work(chip, title, sub, inner, bg, fg='#fff', tdir='rtl'):
+    lab = (f'<div class="wlab" style="color:{fg}"><div class="wchip">{chip}</div>'
+           f'<div class="wtitle" dir="{tdir}">{title}</div>' + (f'<div class="wsub">{sub}</div>' if sub else '') + '</div>')
+    return lab + inner
+
+
+def sc_work_nova(u):
+    inner = (f'<div class="browser" id="wb{u}"><div class="bar"><i></i><i></i><i></i><span>nova-electromenager.vercel.app</span></div>'
+             '<img src="assets/nova.webp" alt=""></div>')
+    return (_work('من أعمالنا', 'NOVA Électroménager', 'متجر إلكتروني كامل، بالدفع', inner, 'var(--paper)', '#0B1220', 'ltr'),
+            'var(--paper)', None, None)
+
+
+def sc_work_mizan(u):
+    inner = (f'<div class="browser dark" id="wb{u}" style="top:700px"><div class="bar"><i></i><i></i><i></i><span>Mizan POS</span></div>'
+             '<img src="assets/mizan.webp" alt=""></div>')
+    return (_work('من منتجات نواة', 'ميزان', 'البيع والمخزون في لوحة وحدة', inner, 'var(--ink)'), 'var(--ink)', None, None)
+
+
+def sc_work_posts(u):
+    imgs = [('post-mizan', -310, -12), ('post-2', 310, 12), ('post-1', 0, 0)]
+    inner = ''.join(f'<img class="post" id="wp{u}_{k}" src="assets/{n}.jpg" data-x="{x}" data-r="{r}" alt="">'
+                    for k, (n, x, r) in enumerate(imgs))
+    return (_work('سوشيال ميديا', 'منشورات من تصميمنا', '', inner, 'var(--indigo)'), 'var(--indigo)', None, None)
+
+
+def sc_work_nabd(u):
+    inner = f'<img class="nabd" id="wn{u}" src="assets/nabd.jpg" alt="">'
+    return (_work('هوية + بودكاست', 'نبض', 'من الشعار حتى الغلاف', inner, '#000'), '#000', None, None)
+
+
+for _f in (sc_work_nova, sc_work_mizan, sc_work_posts, sc_work_nabd):
+    _f.nomark = True
+
+
 # ---------------------------------------------------------------- the edit
 # (start, builder) — the next start is this scene's end
+E = 0.25  # one 8th note at 120 BPM
 EDIT = [
-    # wave 1: one chapter per service, cuts slowing toward each chapter end
-    (2.80, sc_web_phone), (3.25, sc_web_url), (3.60, sc_web_code), (3.90, sc_web_blocks),
-    (4.15, sc_pay_dahabia), (4.40, sc_pay_cib), (4.65, sc_pay_ok), (4.90, sc_pay_keys),
-    (5.15, sc_soc_grid), (5.40, sc_soc_likes), (5.70, sc_soc_follow), (6.00, sc_soc_stories),
-    (6.35, sc_br_type), (6.75, sc_br_dots), (7.20, sc_br_stripes), (7.70, sc_br_grid),
-    # 8.30 - 10.30: the breath (built separately below)
-    # wave 2: countdown, rapid recap, then the sonar and the dive into the dot
-    (10.30, sc_count(4, 'var(--lime)', '#0B1220')), (10.60, sc_count(3, 'var(--ink)', '#1C2540')),
-    (10.90, sc_count(2, 'var(--indigo)', '#7A6CFF')), (11.20, sc_count(1, 'var(--paper)', '#E3E1DB')),
-    (11.50, sc_web_phone), (11.70, sc_pay_dahabia), (11.90, sc_soc_grid), (12.10, sc_br_dots),
-    (12.30, sc_web_code), (12.50, sc_pay_ok), (12.70, sc_soc_follow), (12.90, sc_br_stripes),
-    (13.10, sc_sonar),
+    # wave 1: four 8th-note cuts per service, then one bar-half on real work
+    (2.75, sc_web_phone), (3.00, sc_web_url), (3.25, sc_web_code), (3.50, sc_web_blocks), (3.75, sc_work_nova),
+    (4.75, sc_pay_dahabia), (5.00, sc_pay_cib), (5.25, sc_pay_ok), (5.50, sc_pay_keys), (5.75, sc_work_mizan),
+    (6.75, sc_soc_grid), (7.00, sc_soc_likes), (7.25, sc_soc_follow), (7.50, sc_soc_stories), (7.75, sc_work_posts),
+    (8.75, sc_br_type), (9.00, sc_br_dots), (9.25, sc_br_stripes), (9.50, sc_br_grid), (9.75, sc_work_nabd),
+    # 10.75 - 14.00: the breath (built separately below)
+    # wave 2: countdown on beats, recap on 16ths, sonar, then the dive into the dot
+    (14.00, sc_count(4, 'var(--lime)', '#0B1220')), (14.25, sc_count(3, 'var(--ink)', '#1C2540')),
+    (14.50, sc_count(2, 'var(--indigo)', '#7A6CFF')), (14.75, sc_count(1, 'var(--paper)', '#E3E1DB')),
+    (15.000, sc_web_phone), (15.125, sc_work_nova), (15.250, sc_pay_dahabia), (15.375, sc_work_mizan),
+    (15.500, sc_soc_grid), (15.625, sc_work_posts), (15.750, sc_br_dots), (15.875, sc_work_nabd),
+    (16.00, sc_sonar),
 ]
-BREATH = (8.30, 10.30)
-DIVE = (13.60, FINAL)
+BREATH = (10.75, 14.00)
+DIVE = (17.00, FINAL)
 ENDS = {}
 for k, (t, _) in enumerate(EDIT):
     nxt = EDIT[k + 1][0] if k + 1 < len(EDIT) else DIVE[0]
-    ENDS[t] = BREATH[0] if t == 7.70 else nxt
+    ENDS[t] = BREATH[0] if t < BREATH[0] < nxt else nxt
 
 sections, js = [], []
 add = js.append
@@ -191,36 +231,51 @@ def section(sid, start, end, body, bg, style=''):
 
 
 # Act 1: the core pulses alone, then drops and the ن forms
-section('act1', 0, 2.8,
+section('act1', 0, 2.75,
         ''.join(f'<div class="sonar" id="cs{k}"></div>' for k in range(4))
         + '<svg class="m" viewBox="72 72 368 368" style="width:260px;height:260px">'
           f'<path id="arc" d="{ARC_D}" fill="none" stroke="#fff" stroke-width="62" stroke-linecap="round"/>'
           '<circle id="core" cx="256" cy="148" r="40" fill="#C6F432"/></svg>'
           '<div class="corelab" id="corelab">كل شيء يبدا من نواة</div>', '#000')
-SPIN = [0.20, 0.45, 0.68, 0.88, 1.06, 1.22, 1.36, 1.48, 1.58, 1.66, 1.73]
+SPIN = [0.25, 0.50, 0.75, 1.00, 1.25, 1.50, 1.625, 1.75, 1.875]
 add('.fromTo("#core",{scale:0,transformOrigin:"256px 148px"},{scale:1,duration:.3,ease:"back.out(3)"},0.05)')
 add('.set("#core",{y:108},0)')
 for k, t in enumerate(SPIN):
     add(f'.fromTo("#core",{{scale:1.35}},{{scale:1,duration:.12,ease:"power2.out"}},{t})')
 for k in range(4):
-    add(f'.fromTo("#cs{k}",{{scale:.2,opacity:.9}},{{scale:3.2,opacity:0,duration:1.1,ease:"power2.out"}},{0.2 + k * 0.42})')
-add('.fromTo("#corelab",{opacity:0,y:20},{opacity:1,y:0,duration:.3},0.35)')
+    add(f'.fromTo("#cs{k}",{{scale:.2,opacity:.9}},{{scale:3.2,opacity:0,duration:1.1,ease:"power2.out"}},{0.25 + k * 0.5})')
+add('.fromTo("#corelab",{opacity:0,y:20},{opacity:1,y:0,duration:.3},0.25)')
 add('.to("#corelab",{opacity:0,duration:.2},1.75)')
 add('.to("#core",{y:0,duration:.35,ease:"bounce.out"},2.0)')
-add('.fromTo("#arc",{strokeDasharray:400,strokeDashoffset:400},{strokeDashoffset:0,duration:.45,ease:"power3.out"},2.3)')
-add('.fromTo("#act1 svg.m",{scale:1},{scale:.77,duration:.4,ease:"power2.inOut"},2.4)')
+add('.fromTo("#arc",{strokeDasharray:400,strokeDashoffset:400},{strokeDashoffset:0,duration:.4,ease:"power3.out"},2.25)')
+add('.fromTo("#act1 svg.m",{scale:1},{scale:.77,duration:.4,ease:"power2.inOut"},2.35)')
 
 # wave scenes
 for k, (t, builder) in enumerate(EDIT):
     sid = f'e{k}'
     body, bg, mc, dc = builder(sid)
     end = ENDS[t]
-    section(sid, t, end, body + mark(mc, dc), bg)
+    nomark = getattr(builder, 'nomark', False)
+    section(sid, t, end, body + ('' if nomark else mark(mc, dc)), bg)
     d = end - t
     add(f'.fromTo("#{sid} .cam",{{scale:1.08}},{{scale:1,duration:{d:.3f},ease:"power2.out"}},{t})')
-    add(f'.fromTo("#{sid} .cam > .m",{{scale:.86}},{{scale:1,duration:.18,ease:"back.out(3)"}},{t})')
+    if not nomark:
+        add(f'.fromTo("#{sid} .cam > .m",{{scale:.86}},{{scale:1,duration:.18,ease:"back.out(3)"}},{t})')
+    else:
+        add(f'.fromTo("#{sid} .wlab > *",{{opacity:0,y:30}},{{opacity:1,y:0,duration:{min(.3, d * .6):.2f},stagger:{min(.08, d * .2):.3f}}},{t})')
     name = builder.__name__
-    if name == 'sc_web_phone':
+    if name in ('sc_work_nova', 'sc_work_mizan'):
+        add(f'.fromTo("#wb{sid}",{{rotationX:38,rotationY:-24,y:160,transformPerspective:1600}},{{rotationX:6,rotationY:-6,y:0,duration:{min(.7, d):.2f},ease:"power3.out"}},{t})')
+        if d > .5:
+            add(f'.to("#wb{sid}",{{rotationY:6,rotationX:3,scale:1.05,duration:{d - .7:.2f},ease:"sine.inOut"}},{t + .7})')
+    elif name == 'sc_work_posts':
+        for j, (x, r) in enumerate([(-310, -12), (310, 12), (0, 0)]):
+            add(f'.fromTo("#wp{sid}_{j}",{{x:0,y:400,rotation:0,opacity:0}},{{x:{x},y:0,rotation:{r},opacity:1,duration:{min(.5, d):.2f},ease:"back.out(1.4)"}},{t + j * min(.08, d * .2):.3f})')
+    elif name == 'sc_work_nabd':
+        add(f'.fromTo("#wn{sid}",{{rotationY:-120,transformPerspective:1400}},{{rotationY:-8,duration:{min(.6, d):.2f},ease:"back.out(1.3)"}},{t})')
+        if d > .5:
+            add(f'.to("#wn{sid}",{{rotationY:8,scale:1.05,duration:{d - .6:.2f},ease:"sine.inOut"}},{t + .6})')
+    elif name == 'sc_web_phone':
         add(f'.fromTo("#ph{sid} .blk",{{scaleX:0,transformOrigin:"right center"}},{{scaleX:1,duration:.25,stagger:.04}},{t})')
     elif name == 'sc_web_url':
         add(f'.fromTo("#url{sid}",{{clipPath:"inset(0 100% 0 0)"}},{{clipPath:"inset(0 0% 0 0)",duration:{d * .8:.2f},ease:"steps(12)"}},{t})')
@@ -257,12 +312,12 @@ lines = ('<svg class="full" viewBox="0 0 1080 1920" id="links">'
                    for x, y in [(250, 610), (830, 610), (250, 1310), (830, 1310)]) + '</svg>')
 section('breath', BREATH[0], BREATH[1], lines + '<div class="hole2"></div>' + chips + mark('#fff', '#C6F432', 220)
         + '<div class="bline" id="bline">كلشي من نواة واحدة</div>', 'var(--ink)')
-WORD_T = [8.30, 8.70, 9.10, 9.50]
-add(f'.fromTo("#links line",{{strokeDashoffset:300,opacity:0}},{{strokeDashoffset:0,opacity:1,duration:.4,stagger:.4}},{BREATH[0]})')
+WORD_T = [10.75, 11.125, 11.50, 11.875]
+add(f'.fromTo("#links line",{{strokeDashoffset:300,opacity:0}},{{strokeDashoffset:0,opacity:1,duration:.3,stagger:.375}},{BREATH[0]})')
 for k, t in enumerate(WORD_T):
     add(f'.fromTo("#svc{k}",{{scale:.3,opacity:0}},{{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"}},{t})')
-add('.fromTo("#bline",{opacity:0,y:30},{opacity:1,y:0,duration:.35},9.80)')
-add(f'.fromTo("#breath .cam",{{scale:1.06}},{{scale:1,duration:2,ease:"power1.out"}},{BREATH[0]})')
+add('.fromTo("#bline",{opacity:0,y:30},{opacity:1,y:0,duration:.35},12.25)')
+add(f'.fromTo("#breath .cam",{{scale:1.06}},{{scale:1,duration:3.25,ease:"power1.out"}},{BREATH[0]})')
 
 # dive: the mark grows until the lime dot fills the screen
 section('dive', DIVE[0], DIVE[1], mark('#fff', '#C6F432', 200, 'm dv'), '#000')
@@ -286,7 +341,7 @@ add(f'.fromTo(".lname,.lsub",{{x:-80,opacity:0}},{{x:0,opacity:1,duration:.5,eas
 add(f'.fromTo("#tag",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.4}},{FINAL + 1.0})')
 add(f'.fromTo("#svcline",{{opacity:0,y:30}},{{opacity:1,y:0,duration:.4}},{FINAL + 1.5})')
 add(f'.fromTo("#wa",{{opacity:0,scale:.7}},{{opacity:1,scale:1,duration:.4,ease:"back.out(2)"}},{FINAL + 2.1})')
-add(f'.to("#wa",{{scale:1.06,duration:.4,yoyo:true,repeat:3,ease:"sine.inOut"}},{FINAL + 2.6})')
+add(f'.to("#wa",{{scale:1.06,duration:.4,yoyo:true,repeat:7,ease:"sine.inOut"}},{FINAL + 2.6})')
 add(f'.fromTo("#h2",{{opacity:0}},{{opacity:1,duration:.4}},{FINAL + 2.3})')
 add(f'.fromTo("#lock",{{scale:1.04}},{{scale:1,duration:3,ease:"power1.out"}},{FINAL})')
 
@@ -356,6 +411,18 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  display:grid;place-items:center;font-size:48px;font-weight:700;box-shadow:0 20px 50px rgba(37,211,102,.35)}
 .handle{position:absolute;left:200px;right:200px;top:1380px;text-align:center;font-size:34px;color:#8A8F9A;direction:ltr}
 .flash{position:absolute;inset:0;background:#C6F432}
+.wlab{position:absolute;left:90px;right:90px;top:300px;text-align:center}
+.wchip{display:inline-block;background:var(--lime);color:var(--ink);border-radius:40px;padding:10px 30px;font-size:34px;font-weight:700}
+.wtitle{font-size:88px;font-weight:700;margin-top:20px;line-height:1.15}
+.wsub{font-size:40px;opacity:.75;margin-top:8px}
+.browser{position:absolute;left:60px;width:960px;top:780px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 50px 100px rgba(11,18,32,.3)}
+.browser .bar{height:58px;background:#ECEAE4;display:flex;align-items:center;gap:12px;padding:0 24px;direction:ltr}
+.browser.dark{background:#0B1220;border:2px solid #232D45}.browser.dark .bar{background:#151D2E}
+.bar i{display:block;width:16px;height:16px;border-radius:50%;background:#C9C6BE}
+.bar span{margin-left:20px;font-size:22px;color:#6B7180;font-family:monospace}
+.browser img{display:block;width:100%}
+.post{position:absolute;left:310px;top:760px;width:460px;border-radius:26px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.nabd{position:absolute;left:220px;top:720px;width:640px;height:640px;border-radius:40px;box-shadow:0 50px 100px rgba(91,75,255,.35)}
 """
 
 html = f"""<!doctype html>
@@ -369,7 +436,7 @@ html = f"""<!doctype html>
 </head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="1080" data-height="1920">
-  <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{DUR}" data-track-index="10" data-volume="1"></audio>
+  <audio id="sfx" src="assets/music.wav" data-start="0" data-duration="{DUR}" data-track-index="10" data-volume="1"></audio>
   {''.join(sections)}
 </div>
 <script>
@@ -383,13 +450,13 @@ window.__timelines["main"] = tl;
 """
 open(f'{outdir}/index.html', 'w', encoding='utf-8').write(html)
 
-cuts = [2.0, 2.3] + [t for t, _ in EDIT] + WORD_T + [9.80, DIVE[0]]
 cues = {
-    'dur': DUR, 'final': FINAL, 'spin': SPIN, 'cuts': sorted(cuts),
-    'booms': [2.0, BREATH[0], 10.30],
-    'swish': [[2.65, 500, 5000], [5.05, 400, 4200], [7.6, 600, 6000], [11.4, 500, 5500], [13.0, 700, 6500]],
-    'typing': [[3.27, 3.58], [3.62, 3.88], [12.32, 12.48]],
-    'sparkle': [FINAL + .55, FINAL + .63, FINAL + .71, FINAL + 2.1],
+    'dur': DUR, 'bpm': BPM, 'final': FINAL, 'drop': 2.0, 'intro': SPIN,
+    'breath': list(BREATH), 'dive': list(DIVE), 'count': [14.0, 14.25, 14.5, 14.75], 'recap': [15.0, 16.0],
+    'chips': WORD_T, 'line': 12.25,
+    # every cut is a note: 'n' scene cut, 'w' a work reveal (chord stab), 'r' recap 16ths
+    'hits': [[t, 'w' if getattr(b, 'nomark', False) else 'n'] for t, b in EDIT if t < BREATH[0]]
+            + [[t, 'r'] for t, b in EDIT if 15.0 <= t < 16.0],
 }
 json.dump(cues, open(f'{outdir}/cues.json', 'w'), indent=1)
 print('wrote', outdir, len(sections), 'scenes')
