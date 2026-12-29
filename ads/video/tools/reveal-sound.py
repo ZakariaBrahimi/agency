@@ -2,23 +2,29 @@
 (fast at first, slowing down), typing clicks on the script scenes, swishes on the big
 transitions, a reverse swell into the lockup and a final boom with a bright chord tail.
 
-Usage: python3 tools/reveal-sound.py <out.wav>   (needs numpy)
+Usage: python3 tools/reveal-sound.py <out.wav> [cues.json]   (needs numpy)
+cues.json may override dur, cuts, spin, final, swish, typing, sparkle.
 """
+import json
 import sys
 import wave
 
 import numpy as np
 
 SR = 44100
-DUR = 9.6
+# Defaults match tools/reveal.py (nawa-reveal); other reels pass a cues.json
+CUES = {'dur': 9.6,
+        'cuts': [0.95, 1.26, 1.61, 2.03, 2.27, 2.53, 2.82, 3.14, 3.49, 3.88, 4.31, 4.78, 5.30, 5.88],
+        'spin': [0.10, 0.24, 0.38, 0.52, 0.66, 0.80], 'final': 6.55,
+        'swish': [[1.50, 500, 5000], [3.78, 400, 4200], [5.76, 600, 6000]],
+        'typing': [[0.97, 1.24], [3.16, 3.47]], 'sparkle': [7.05, 7.13, 7.21], 'booms': []}
+if len(sys.argv) > 2:
+    CUES.update(json.load(open(sys.argv[2])))
+DUR = CUES['dur']
 N = int(SR * DUR)
 rng = np.random.default_rng(11)
 mix = np.zeros((N, 2))
-
-# Keep in step with CUTS / SPIN in tools/reveal.py
-CUTS = [0.95, 1.26, 1.61, 2.03, 2.27, 2.53, 2.82, 3.14, 3.49, 3.88, 4.31, 4.78, 5.30, 5.88]
-SPIN = [0.10, 0.24, 0.38, 0.52, 0.66, 0.80]
-FINAL = 6.55
+CUTS, SPIN, FINAL = CUES['cuts'], CUES['spin'], CUES['final']
 
 
 def t_axis(d):
@@ -95,21 +101,26 @@ for k, t in enumerate(CUTS):
     place(sub(120, 48, 0.3), t, 0.35 + 0.025 * k)
 
 # swishes on the big moves (light cone, folds, strip)
-for t, f0, f1 in [(1.50, 500, 5000), (3.78, 400, 4200), (5.76, 600, 6000)]:
+for t, f0, f1 in CUES['swish']:
     place(whoosh(0.34, f0, f1), t, 0.55)
 
 # typing on the script scenes
-for start, end in [(0.97, 1.24), (3.16, 3.47)]:
+for start, end in CUES['typing']:
     t = start
     while t < end:
         place(tick(rng.uniform(1400, 2200), 0.025), t, 0.22, pan=rng.uniform(-0.5, 0.5))
         t += rng.uniform(0.035, 0.06)
 
 # reverse swell into the lockup
-d = FINAL - 5.95
+d = 0.6
 t = t_axis(d)
 swell = bandsweep(rng.standard_normal(len(t)), 800, 9000, q=1.5) * (t / d) ** 3
-place(swell, 5.95, 0.6)
+place(swell, FINAL - 0.6, 0.6)
+
+# mid-film drops
+for t in CUES['booms']:
+    place(sub(95, 36, 1.2), t, 0.7)
+    place(lowpass(rng.standard_normal(int(0.3 * SR)), 2000) * decay(0.3, 0.06), t, 0.25)
 
 # final impact: boom + noise burst + bright chord tail
 place(sub(90, 34, 1.6) * 1.0, FINAL, 0.9)
@@ -121,7 +132,7 @@ chord = sum(np.sin(2 * np.pi * f * tt) * a for f, a in [(523.25, .5), (659.25, .
 place(chord * decay(td, 0.55, 0.01), FINAL, 0.18)
 place(tick(4200, 0.06), FINAL, 0.6)
 # small sparkle when the name lands
-for k, t in enumerate([7.05, 7.13, 7.21]):
+for k, t in enumerate(CUES['sparkle']):
     tt = t_axis(0.5)
     place(np.sin(2 * np.pi * (1568 + 392 * k) * tt) * decay(0.5, 0.12), t, 0.08, pan=-0.3 + 0.3 * k)
 
