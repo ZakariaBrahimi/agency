@@ -233,7 +233,7 @@ for k, (t, builder) in enumerate(EDIT):
     elif name == 'sc_pay_ok':
         add(f'.fromTo("#paid{sid}",{{scale:.5,opacity:0}},{{scale:1,opacity:1,duration:.2,ease:"back.out(2.5)"}},{t})')
     elif name == 'sc_pay_keys':
-        add(f'.to("#keys{sid} .key:nth-child(5)",{{backgroundColor:"#C6F432",color:"#0B1220",duration:.05}},{t + .08})')
+        add(f'.to("#keys{sid} .key:nth-child(3)",{{backgroundColor:"#C6F432",color:"#0B1220",duration:.05}},{t + .08})')
     elif name == 'sc_soc_grid':
         add(f'.fromTo("#feed{sid} .tile",{{scale:.4,opacity:0}},{{scale:1,opacity:1,duration:.18,stagger:.015}},{t})')
     elif name == 'sc_soc_likes':
